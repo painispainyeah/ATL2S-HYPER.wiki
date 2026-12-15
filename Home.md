@@ -30,24 +30,28 @@ This wiki documents its architecture, kernel subsystems, development environment
 ## Wiki Documentation
 
 ### Architecture
-- [[System Architecture](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Architecture)](Architecture)
-- [[UEFI Boot Process](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Architecture#boot-path)](Architecture#boot-path)
+
+- [[System Architecture|Architecture]]
+- [[UEFI Boot Process|Architecture#boot-path]]
 
 ### Kernel and Userspace
-- [[Kernel Architecture](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Kernel-and-Userspace)](Kernel-and-Userspace)
-- [[Ring 3 and Application Execution](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Kernel-and-Userspace#ring-3-execution)](Kernel-and-Userspace#ring-3-execution)
-- [[System Call Interface](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Kernel-and-Userspace#syscall-interface)](Kernel-and-Userspace#syscall-interface)
+
+- [[Kernel Architecture|Kernel-and-Userspace]]
+- [[Ring 3 and Application Execution|Kernel-and-Userspace#ring-3-execution]]
+- [[System Call Interface|Kernel-and-Userspace#syscall-interface]]
 
 ### Storage and Shell
-- [[Storage Architecture](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Storage-and-Shell)](Storage-and-Shell)
-- [[A2FS Filesystem](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Storage-and-Shell#a2fs)](Storage-and-Shell#a2fs)
-- [[Shell and Commands](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Storage-and-Shell#shell-commands)](Storage-and-Shell#shell-commands)
+
+- [[Storage Architecture|Storage-and-Shell]]
+- [[A2FS Filesystem|Storage-and-Shell#a2fs]]
+- [[Shell and Commands|Storage-and-Shell#shell-commands]]
 
 ### Development
-- [[Development Environment](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Development)](Development)
-- [[Building HYPER](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Development#build)](Development#build)
-- [[Running HYPER in QEMU](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Development#run-in-qemu)](Development#run-in-qemu)
-- [[Development Guidelines](https://github.com/painispainyeah/ATL2S-HYPER/wiki/Home/Development#development-principles)](Development#development-principles)
+
+- [[Development Environment|Development]]
+- [[Building HYPER|Development#build]]
+- [[Running HYPER in QEMU|Development#run-in-qemu]]
+- [[Development Guidelines|Development#development-principles]]
 
 ---
 
@@ -55,32 +59,27 @@ This wiki documents its architecture, kernel subsystems, development environment
 
 Detailed specifications and interface definitions are maintained in the source repository.
 
-- [[A2BP Boot Protocol](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2BP-BOOT-PROTOCOL.md)](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2BP-BOOT-PROTOCOL.md)
-- [[A2FS 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2FS-1.0.md)](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2FS-1.0.md)
-- [[A2EX 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2EX-1.0.md)](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2EX-1.0.md)
+- [A2BP Boot Protocol](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2BP-BOOT-PROTOCOL.md)
+- [A2FS 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2FS-1.0.md)
+- [A2EX 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2EX-1.0.md)
 
 ### Shared Development Tools
 
-- [[ATL2S Shared Tools Repository](https://github.com/painispainyeah/ATL2S-Shared-Tools)](https://github.com/painispainyeah/ATL2S-Shared-Tools)
-- [[HYPER SDK Documentation](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/HYPER-SDK.md)](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/HYPER-SDK.md)
-- [[A2FS Host Tools](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/A2FS-HOST-TOOLS.md)](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/A2FS-HOST-TOOLS.md)
+- [ATL2S Shared Tools Repository](https://github.com/painispainyeah/ATL2S-Shared-Tools)](https://github.
+- [HYPER SDK Documentation](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/HYPER-SDK.md)
+- [A2FS Host Tools](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/A2FS-HOST-TOOLS.md)
 
 ---
 
 ## Source Repository
 
-[[ATL2S-HYPER on GitHub](https://github.com/painispainyeah/ATL2S-HYPER)](https://github.com/painispainyeah/ATL2S-HYPER)
-
+[ATL2S-HYPER on GitHub](https://github.com/painispainyeah/ATL2S-HYPER)
 The source repository contains the bootloader, kernel, architecture-specific code, drivers, filesystem implementation, shell, and build system.
 
 ## Development
 
 Development tasks and planned improvements are tracked through GitHub Issues.
 
-[[View HYPER Issues](https://github.com/painispainyeah/ATL2S-HYPER/issues)](https://github.com/painispainyeah/ATL2S-HYPER/issues)
+[View HYPER Issues](https://github.com/painispainyeah/ATL2S-HYPER/issues)
 
 The project is under active development. Features documented as planned or experimental should not be assumed to be complete.
-
----
-
-*ATL2S HYPER is part of the ATL2S operating-system family.*
