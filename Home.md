@@ -1,85 +1,42 @@
-<html>
-<body>
-<!--StartFragment--><h1><span>ATL2S HYPER</span></h1><p><strong><span>The x86-64 UEFI edition of the ATL2S operating-system family.</span></strong></p><p><span>ATL2S HYPER is a custom 64-bit operating system built around a native kernel, UEFI boot environment, A2FS filesystem, and A2EX executable format.</span></p><p><span>This wiki documents its architecture, kernel subsystems, development environment, and implementation.</span></p>
-Property | Value
--- | --
-Version | 0.2.0-dev
-Architecture | x86-64
-Boot mode | UEFI
-Kernel | Freestanding C++ and Assembly
+# ATL2S HYPER
 
-<div><hr></div><h2><span>Wiki Documentation</span></h2><h3><span>Architecture</span></h3><ul><li><p><a href="Architecture"><span>System Architecture</span></a></p></li><li><p><a href="Architecture#boot-path"><span>UEFI Boot Process</span></a></p></li></ul><h3><span>Kernel and Userspace</span></h3><ul><li><p><a href="Kernel-and-Userspace"><span>Kernel Architecture</span></a></p></li><li><p><a href="Kernel-and-Userspace#ring-3-execution"><span>Ring 3 and Application Execution</span></a></p></li><li><p><a href="Kernel-and-Userspace#syscall-interface"><span>System Call Interface</span></a></p></li></ul><h3><span>Storage and Shell</span></h3><ul><li><p><a href="Storage-and-Shell"><span>Storage Architecture</span></a></p></li><li><p><a href="Storage-and-Shell#a2fs"><span>A2FS Filesystem</span></a></p></li><li><p><a href="Storage-and-Shell#shell-commands"><span>Shell and Commands</span></a></p></li></ul><h3><span>Development</span></h3><ul><li><p><a href="Development"><span>Development Environment</span></a></p></li><li><p><a href="Development#build"><span>Building HYPER</span></a></p></li><li><p><a href="Development#run-in-qemu"><span>Running HYPER in QEMU</span></a></p></li><li><p><a href="Development#development-principles"><span>Development Guidelines</span></a></p></li></ul><div><hr></div><h2><span>Technical Specifications</span></h2><p><span>Detailed specifications and interface definitions are maintained in the source repository.</span></p><ul><li><p><a href="https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2BP-BOOT-PROTOCOL.md"><span>A2BP Boot Protocol</span></a></p></li><li><p><a href="https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2FS-1.0.md"><span>A2FS 1.0 Specification</span></a></p></li><li><p><a href="https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2EX-1.0.md"><span>A2EX 1.0 Specification</span></a></p></li></ul><h3><span>Shared Development Tools</span></h3><ul><li><p><a href="https://github.com/painispainyeah/ATL2S-Shared-Tools"><span>ATL2S Shared Tools Repository</span></a></p></li><li><p><a href="https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/HYPER-SDK.md"><span>HYPER SDK Documentation</span></a></p></li><li><p><a href="https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/A2FS-HOST-TOOLS.md"><span>A2FS Host Tools</span></a></p></li></ul><div><hr></div><h2><span>Source Repository</span></h2><p><a href="https://github.com/painispainyeah/ATL2S-HYPER"><span>ATL2S-HYPER on GitHub</span></a></p><p><span>The source repository contains the bootloader, kernel, architecture-specific code, drivers, filesystem implementation, shell, and build system.</span></p><h2><span>Development</span></h2><p><span>Development tasks and planned improvements are tracked through GitHub Issues.</span></p><p><a href="https://github.com/painispainyeah/ATL2S-HYPER/issues"><span>View HYPER Issues</span></a></p><p><span>The project is under active development. Features documented as planned or experimental should not be assumed to be complete.</span></p><div><hr></div><p><em><span>ATL2S HYPER is part of the ATL2S operating-system family.</span></em></p><!--EndFragment-->
-</body>
-</html># ATL2S HYPER
+**The 64-bit x86-64, UEFI edition of the ATL2S operating-system family.**
 
-**The x86-64 UEFI edition of the ATL2S operating-system family.**
+HYPER is a freestanding operating system that boots as a native UEFI application, loads its own ELF64 kernel, and runs its own kernel, shell, storage stack, and initial Ring 3 application environment.
 
-ATL2S HYPER is a custom 64-bit operating system built around a native kernel, UEFI boot environment, A2FS filesystem, and A2EX executable format.
+> **Status:** 0.2.0-dev · Experimental development system. Not production-ready.
 
-This wiki documents its architecture, kernel subsystems, development environment, and implementation.
+## Implemented systems
 
-| Property | Value |
-|---|---|
-| Version | 0.2.0-dev |
-| Architecture | x86-64 |
-| Boot mode | UEFI |
-| Kernel | Freestanding C++ and Assembly |
+- Native `BOOTX64.EFI` UEFI application.
+- Loads `\HYPER.KRN` from the EFI System Partition.
+- ELF64 x86-64 kernel segment loading.
+- A2BP boot handoff with UEFI memory map and GOP framebuffer information.
+- x86-64 GDT, TSS, IDT, interrupt entry, paging, and Ring 3 transition.
+- `int 0x80` syscall interface.
+- A2EX 1.0 validation and static ELF64 execution.
+- ATA PIO block-device support and A2FS kernel driver.
+- Kernel-resident shell with filesystem commands and application lookup.
+- HYPER userspace examples, including a terminal editor.
 
----
+## Read this first
 
-## Wiki Documentation
+1. [Build and Boot](Build-and-Boot)
+2. [Architecture and Kernel](Architecture-and-Kernel)
+3. [Shell and Commands](Shell-and-Commands)
+4. [Ring 3, Syscalls and A2EX](Ring-3-Syscalls-and-A2EX)
+5. [Storage and A2FS](Storage-and-A2FS)
+6. [Known Limitations](Known-Limitations)
 
-### Architecture
+## ATL2S family
 
-- [[System Architecture|Architecture]]
-- [[UEFI Boot Process|Architecture#boot-path]]
+| Edition | Architecture | Firmware |
+|---|---|---|
+| [SQUARE](https://github.com/painispainyeah/ATL2S-SQUARE) | i386, 32-bit | Legacy BIOS |
+| HYPER | x86-64, 64-bit | UEFI |
 
-### Kernel and Userspace
+The editions share format conventions but have separate bootloaders, architecture-specific kernel code, syscall ABIs, and executable targets.
 
-- [[Kernel Architecture|Kernel-and-Userspace]]
-- [[Ring 3 and Application Execution|Kernel-and-Userspace#ring-3-execution]]
-- [[System Call Interface|Kernel-and-Userspace#syscall-interface]]
+## Source of truth
 
-### Storage and Shell
-
-- [[Storage Architecture|Storage-and-Shell]]
-- [[A2FS Filesystem|Storage-and-Shell#a2fs]]
-- [[Shell and Commands|Storage-and-Shell#shell-commands]]
-
-### Development
-
-- [[Development Environment|Development]]
-- [[Building HYPER|Development#build]]
-- [[Running HYPER in QEMU|Development#run-in-qemu]]
-- [[Development Guidelines|Development#development-principles]]
-
----
-
-## Technical Specifications
-
-Detailed specifications and interface definitions are maintained in the source repository.
-
-- [A2BP Boot Protocol](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2BP-BOOT-PROTOCOL.md)
-- [A2FS 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2FS-1.0.md)
-- [A2EX 1.0 Specification](https://github.com/painispainyeah/ATL2S-HYPER/blob/main/documentation/A2EX-1.0.md)
-
-### Shared Development Tools
-
-- [ATL2S Shared Tools Repository](https://github.com/painispainyeah/ATL2S-Shared-Tools)](https://github.
-- [HYPER SDK Documentation](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/HYPER-SDK.md)
-- [A2FS Host Tools](https://github.com/painispainyeah/ATL2S-Shared-Tools/blob/main/documentation/A2FS-HOST-TOOLS.md)
-
----
-
-## Source Repository
-
-[ATL2S-HYPER on GitHub](https://github.com/painispainyeah/ATL2S-HYPER)
-The source repository contains the bootloader, kernel, architecture-specific code, drivers, filesystem implementation, shell, and build system.
-
-## Development
-
-Development tasks and planned improvements are tracked through GitHub Issues.
-
-[View HYPER Issues](https://github.com/painispainyeah/ATL2S-HYPER/issues)
-
-The project is under active development. Features documented as planned or experimental should not be assumed to be complete.
+See the [ATL2S-HYPER repository](https://github.com/painispainyeah/ATL2S-HYPER). The top-level Makefile defines the actual kernel build. The Shared Tools repository contains the host-side A2EX tools and SDK examples.
